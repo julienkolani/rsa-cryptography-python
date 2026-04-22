@@ -1,31 +1,26 @@
-# RSA Cryptography in Python
+# Cryptographie RSA en Python
 
-From-scratch implementation of the RSA public-key cryptographic algorithm in pure Python, without external cryptographic libraries.
+Implémentation from scratch de l'algorithme RSA en Python pur, sans bibliothèque cryptographique externe.
 
-## Overview
+## Algorithme
 
-Covers the full RSA pipeline: large prime generation, key computation using Euler's totient and modular inverse, and message encryption/decryption via modular exponentiation.
+1. Génération de deux grands nombres premiers p et q
+2. Calcul du module n = p×q et de l'indicatrice d'Euler φ(n) = (p-1)(q-1)
+3. Choix de l'exposant public e et calcul de la clé privée d = e⁻¹ mod φ(n)
+4. Chiffrement : c = mᵉ mod n
+5. Déchiffrement : m = cᵈ mod n
 
-## Contents
+## Contenu
 
-- `rsa_implementation/` - Core RSA implementation (key generation, encrypt, decrypt)
-- `prime_factorization.ipynb` - Prime factorization exploration notebook
+- `RSA/` — Implémentation complète (génération de clés, chiffrement, déchiffrement)
+- `prime_factorization.ipynb` — Exploration de la factorisation de nombres premiers
 
-## Tech Stack
+## Stack technique
 
-- Python (standard library only)
-- Jupyter Notebook
+- Python (bibliothèque standard uniquement), Jupyter
 
-## Setup
+## Installation
 
 ```bash
 jupyter notebook
 ```
-
-## Algorithm
-
-1. Generate two large primes p, q
-2. Compute n = p*q, phi(n) = (p-1)*(q-1)
-3. Choose public exponent e, compute private exponent d = e^-1 mod phi(n)
-4. Encrypt: c = m^e mod n
-5. Decrypt: m = c^d mod n
